@@ -3,42 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
-<title>SecureTrack | Security Management Platform</title>
+<meta name="theme-color" content="#070b14">
+<title>SecureTrack | Web Security Assessment Platform</title>
 <style>
-:root{--bg:#080f1c;--panel:#111c2d;--panel2:#152238;--border:#24334a;--text:#edf4ff;--muted:#a9bad0;--blue:#4f9cf9;--cyan:#35c6df;--green:#36c98f;--yellow:#f4bd50;--orange:#f28b50;--red:#f06470}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{display:flex;min-height:100vh}.sidebar{width:230px;flex-shrink:0;padding:25px 16px;background:#0c1626;border-right:1px solid var(--border);display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:11px;padding:0 8px 30px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:white;font-weight:800;background:linear-gradient(135deg,#2878e7,#35c6df)}.brand-name{font-weight:750;font-size:17px}.brand-sub{color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:1.2px}
-.nav-label{color:#6f829e;font-size:10px;letter-spacing:1.4px;padding:8px 10px 12px}.nav-item{display:flex;align-items:center;gap:12px;width:100%;color:#a9b8cc;background:transparent;border:0;text-align:left;padding:12px 11px;border-radius:10px;margin:3px 0;font-size:13px}.nav-item.active{background:#1a3150;color:#78b6ff}.nav-icon{width:18px;text-align:center;font-size:16px}.sidebar-note{margin-top:auto;border:1px solid var(--border);background:#101e31;border-radius:12px;padding:13px;color:var(--muted);font-size:11px;line-height:1.6}.sidebar-note strong{display:block;color:#dceaff;margin-bottom:4px;font-size:12px}
-.main{min-width:0;flex:1;padding:27px 32px 40px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}h1{font-size:clamp(23px,3vw,30px);margin:7px 0 5px;letter-spacing:-.7px}.subtitle{color:#b0bfd3;font-size:13px}.profile{border:1px solid var(--border);background:var(--panel);color:#c3d1e4;border-radius:10px;padding:8px 12px;font-size:11px;display:flex;align-items:center;gap:8px}.avatar{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#214b78;color:#c9e4ff;font-weight:700}
-.section-title{font-size:14px;font-weight:700;margin:25px 0 13px;color:#e6effb}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;gap:8px}.stat-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#203958;color:#78b6ff}.stat-number{font-size:29px;font-weight:750;margin:14px 0 5px}.stat-foot{color:#8294ad;font-size:10px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px;flex-wrap:wrap}.toolbar h2{font-size:15px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--border);border-radius:9px;padding:10px 13px;background:#17263b;color:#dceaff;font-size:11px;font-weight:650}.btn.primary{background:#2678df;border-color:#2678df;color:white}.btn.danger{background:#3b202a;border-color:#60313d;color:#ffabb2}.btn:active{transform:translateY(1px)}
-.filters{display:grid;grid-template-columns:1.5fr .8fr;gap:9px;margin-bottom:12px}.field{width:100%;background:#0c1727;border:1px solid var(--border);border-radius:9px;padding:11px 12px;color:var(--text);font-size:12px;outline:none}.field:focus{border-color:var(--blue)}.field::placeholder{color:#71839c}
-.table-card{padding:0;overflow:hidden}.table-top{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.table-top h2{margin:0;font-size:14px}.count{font-size:10px;color:var(--muted)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px;text-align:left}th{color:#7f91aa;background:#0e1929;font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}th,td{padding:13px 15px;border-top:1px solid var(--border)}td{color:#c4d0e0;font-size:11px}td:first-child{color:#edf4ff;font-weight:600}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700}.critical{color:#ff929b;background:#48232e}.high{color:#ffb27e;background:#462e22}.medium{color:#f6d17c;background:#443a21}.low{color:#73dfb1;background:#183d35}.status{color:#f4bd50}.row-actions{display:flex;gap:6px}.mini{background:#1b2b42;border:1px solid #30435d;color:#cfe3ff;padding:6px 8px;border-radius:7px;font-size:10px}.mini.delete{color:#ff9ba5}
-.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}.footer{color:#687d98;font-size:10px;text-align:center;padding:22px 0 0}
-.editor-panel{display:none;background:#111c2d;border:1px solid #355174;border-radius:14px;padding:16px;margin:12px 0 16px}.editor-panel.open{display:block}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{font-size:16px;margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-group{display:flex;flex-direction:column;gap:6px;min-width:0}.form-group.full{grid-column:1/-1}.form-group label{font-size:11px;color:#c4d3e6}.form-group textarea{min-height:76px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.help{font-size:10px;color:#a8b8cd;line-height:1.5;margin-top:10px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183d35;border:1px solid #286c56;color:#a7f0d2;padding:11px 16px;border-radius:10px;font-size:12px;display:none;z-index:20;max-width:90%;text-align:center}.toast.show{display:block}
-@media(max-width:900px){.sidebar{width:190px}.main{padding:23px 20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:12px 13px;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:0 3px 12px}.nav-label,.sidebar-note{display:none}.sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible}.nav-item{width:100%;min-width:0;justify-content:center;white-space:nowrap;padding:10px 5px;font-size:11px;margin:0}.nav-icon{display:none}.main{padding:19px 13px 30px;width:100%;overflow:hidden}.topbar{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:20px}.profile{padding:6px 8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:13px}.stat-number{font-size:25px}.filters{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.toolbar{align-items:flex-start}.actions{width:100%}.actions .btn{flex:1}.report-grid{grid-template-columns:1fr}.report-kpis{grid-template-columns:repeat(2,1fr)}.rem-row{grid-template-columns:1fr}.report-preview{padding:13px}}
+:root{
+  --bg:#070b14;--bg2:#0a0f1c;--panel:#0d1424;--panel2:#111b2e;--border:#1e2c42;--border2:#2a3b57;
+  --text:#eaf2ff;--muted:#8fa2bd;--muted2:#6b7f9c;
+  --blue:#3b82f6;--cyan:#22d3ee;--green:#34d399;--yellow:#fbbf24;--orange:#fb923c;--red:#f87171;--grey:#94a3b8;
+  --glow-blue:rgba(59,130,246,.45);--glow-cyan:rgba(34,211,238,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 600px at 85% -10%, rgba(59,130,246,.10), transparent 60%),
+  radial-gradient(900px 500px at -10% 10%, rgba(34,211,238,.07), transparent 55%),
+  var(--bg);
+  color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+::selection{background:rgba(34,211,238,.3)}
 
-/* Day 3 report and remediation enhancements */
-.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report-preview{background:#f7f9fc;color:#172338;border-radius:12px;padding:20px;margin-top:14px}.report-preview h2,.report-preview h3{color:#172338}.report-preview p,.report-preview div{color:#40516a}.report-preview table{min-width:0;color:#172338}.report-preview th{background:#eaf0f7;color:#43536a}.report-preview td{color:#26364d;border-color:#d8e0ea}.report-preview th,.report-preview td{padding:9px 8px;font-size:10px}.report-brand{display:flex;align-items:center;gap:10px;border-bottom:2px solid #2878df;padding-bottom:13px;margin-bottom:14px}.report-logo{width:35px;height:35px;border-radius:10px;background:linear-gradient(135deg,#2878e7,#35c6df);color:white;display:grid;place-items:center;font-weight:800}.report-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.report-kpi{background:#eaf0f7;padding:10px;border-radius:8px}.report-kpi strong{display:block;font-size:20px;color:#172338}.report-kpi span{font-size:9px;color:#53647a}.progress-track{height:8px;background:#25354c;border-radius:20px;overflow:hidden;margin-top:8px}.progress-fill{height:100%;background:var(--green);border-radius:20px}.rem-row{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:12px;align-items:center;padding:13px;border:1px solid var(--border);border-radius:10px}.rem-meta{font-size:10px;color:var(--muted);margin-top:5px}.rem-select{background:#0c1727;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:9px;font-size:10px;width:100%}.report-actions{display:flex;gap:8px;flex-wrap:wrap}.small-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:10px}
-@media(max-width:620px){.report-grid{grid-template-columns:1fr}.report-kpis{grid-template-columns:repeat(2,1fr)}.rem-row{grid-template-columns:1fr}.report-preview{padding:13px}}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
 
-/* Day 4: compact mobile navigation and passive URL review */
-.website-result{padding:12px;border:1px solid var(--border);border-radius:10px;background:#0d1929;margin-top:9px}
-.result-label{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
-.result-title{font-size:12px;font-weight:700;margin-top:5px;color:#e8f1fc}
-.result-detail{font-size:10px;line-height:1.6;color:#aebed2;margin-top:4px;overflow-wrap:anywhere}
-.result-tag{display:inline-block;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:700;background:#24334a;color:#c9d7e8}
-@media(max-width:620px){.sidebar nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav-item{font-size:10px;padding:10px 3px}.brand-name{font-size:16px}}
+/* ---------- layout ---------- */
+.app{display:flex;min-height:100vh}
+.sidebar{width:236px;flex-shrink:0;padding:22px 14px;background:linear-gradient(180deg,#0a0f1c,#070b14);border-right:1px solid var(--border);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 26px}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:#06111f;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 22px var(--glow-cyan)}
+.brand-name{font-weight:800;font-size:17px;letter-spacing:-.2px}
+.brand-sub{color:var(--muted2);font-size:9.5px;margin-top:2px;letter-spacing:1.6px;text-transform:uppercase}
+.nav-label{color:#5c7093;font-size:10px;letter-spacing:1.6px;padding:6px 10px 10px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;color:#9fb0c7;background:transparent;border:1px solid transparent;text-align:left;padding:11px 11px;border-radius:10px;margin:2px 0;font-size:13px;transition:background .18s,color .18s,border-color .18s}
+.nav-item:hover{background:#101c30;color:#cfe3ff}
+.nav-item.active{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(34,211,238,.12));color:#9fe0ff;border-color:rgba(34,211,238,.3)}
+.nav-icon{width:18px;text-align:center;font-size:15px}
+.sidebar-note{margin-top:auto;border:1px solid var(--border);background:#0b1626;border-radius:12px;padding:13px;color:var(--muted);font-size:10.5px;line-height:1.6}
+.sidebar-note strong{display:block;color:#d6e8ff;margin-bottom:4px;font-size:11.5px}
 
-@media print{body{background:white!important;color:#172338!important}.sidebar,.topbar,.footer,.no-print,#dashboardPage,#vulnerabilitiesPage,#assessmentsPage,#remediationPage{display:none!important}#reportsPage{display:block!important}.app,.main{display:block!important;padding:0!important;margin:0!important;max-width:none!important}.report-preview{display:block!important;background:white!important;padding:0!important;margin:0!important}.report-preview *{color:#172338!important}.report-preview table{width:100%!important}.report-preview th{background:#eaf0f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.report-kpi{background:#eaf0f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-only{display:block!important}}
+.main{min-width:0;flex:1;padding:26px 30px 44px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+h1{font-size:clamp(21px,3vw,28px);margin:6px 0 4px;letter-spacing:-.6px}
+.subtitle{color:#aebdd4;font-size:12.5px;line-height:1.5}
+.profile{border:1px solid var(--border);background:var(--panel);color:#c3d1e4;border-radius:10px;padding:8px 12px;font-size:11px;display:flex;align-items:center;gap:8px}
+.avatar{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#1a3150;color:#9fe0ff;font-weight:700}
 
+/* ---------- page transitions ---------- */
+.page{animation:pageIn .32s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* Simplified navigation and scan report printing */
-@media(max-width:620px){.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nav-item{font-size:11px;padding:11px 7px}.brand{padding-bottom:12px}}
+/* ---------- cards ---------- */
+.section-title{font-size:13.5px;font-weight:700;margin:24px 0 12px;color:#dce8fa;letter-spacing:.2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(160deg,var(--panel),#0a1221);border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0;transition:border-color .22s,transform .22s,box-shadow .22s}
+.card.hoverable:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;gap:8px}
+.stat-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#162745;color:#7fc1ff;font-size:14px}
+.stat-number{font-size:27px;font-weight:800;margin:13px 0 4px;letter-spacing:-.5px}
+.stat-foot{color:#788ca6;font-size:10px}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px;flex-wrap:wrap}
+.toolbar h2{font-size:14.5px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;border:1px solid var(--border2);border-radius:9px;padding:10px 14px;background:#141f33;color:#dceaff;font-size:11.5px;font-weight:650;transition:transform .12s,background .18s,box-shadow .18s,border-color .18s;overflow:hidden}
+.btn:hover{background:#192944;border-color:#3a5075}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--cyan));border-color:transparent;color:#061018;box-shadow:0 0 0 rgba(34,211,238,0);font-weight:750}
+.btn.primary:hover{box-shadow:0 0 22px var(--glow-cyan)}
+.btn.primary.glow{animation:btnGlow 2.4s ease-in-out infinite}
+@keyframes btnGlow{0%,100%{box-shadow:0 0 0 rgba(34,211,238,.0)}50%{box-shadow:0 0 24px var(--glow-cyan)}}
+.btn.danger{background:#2a1620;border-color:#5a2a38;color:#ffb0bb}
+.btn.danger:hover{background:#391a26}
+.btn.loading{color:transparent}
+.btn.loading::after{content:"";position:absolute;inset:0;margin:auto;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.filters{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:9px;margin-bottom:12px}
+.field{width:100%;background:#0a1322;border:1px solid var(--border);border-radius:9px;padding:11px 12px;color:var(--text);font-size:12px;outline:none;transition:border-color .18s,box-shadow .18s}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.field::placeholder{color:#5e7190}
+
+.table-card{padding:0;overflow:hidden}
+.table-top{padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.table-top h2{margin:0;font-size:13.5px}
+.count{font-size:10px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;text-align:left}
+th{color:#7f93af;background:#0a1322;font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+th,td{padding:12px 14px;border-top:1px solid var(--border)}
+td{color:#c4d0e0;font-size:11px}
+td:first-child{color:#edf4ff;font-weight:600;cursor:pointer}
+tr{transition:background .15s}
+tbody tr:hover{background:#0c1727}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.2px}
+.critical{color:#ffb0b8;background:#3e1b24}
+.high{color:#ffc496;background:#3c2615}
+.medium{color:#ffe08a;background:#3a2f14}
+.low{color:#8df0c4;background:#123326}
+.informational{color:#a8c3e6;background:#16233a}
+.confirmed{color:#8df0c4;background:#123326}
+.potential{color:#ffe08a;background:#3a2f14}
+.nottested{color:#a7b6cc;background:#192434}
+.mini{background:#162238;border:1px solid #2a3c58;color:#cfe3ff;padding:6px 9px;border-radius:7px;font-size:10px;transition:background .15s}
+.mini:hover{background:#1c2c48}
+.mini.delete{color:#ffabb4}
+.row-actions{display:flex;gap:6px}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.footer{color:#5c7093;font-size:10px;text-align:center;padding:22px 0 0}
+
+/* ---------- editor / modal ---------- */
+.editor-panel{display:none;background:var(--panel);border:1px solid var(--border2);border-radius:14px;padding:16px;margin:12px 0 16px;animation:modalIn .22s cubic-bezier(.22,1,.36,1)}
+.editor-panel.open{display:block}
+@keyframes modalIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-head h2{font-size:15.5px;margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:6px;min-width:0}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:11px;color:#c4d3e6}
+.form-group textarea{min-height:66px;resize:vertical}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.help{font-size:10px;color:#a3b4cb;line-height:1.5;margin-top:10px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(14px);background:#0e2a24;border:1px solid #1f5c4d;color:#a7f0d2;padding:11px 16px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Scan Center ---------- */
+.scan-hero{background:linear-gradient(135deg,#0b1830,#0a1322 55%,#0b1a2a);border:1px solid var(--border2);border-radius:18px;padding:24px;position:relative;overflow:hidden}
+.scan-hero::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 70%);top:-110px;right:-80px;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,16px)}}
+.scan-hero > *{position:relative;z-index:1}
+#scanUrl{font-size:14px;padding:13px 14px}
+.auth-row{display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:11.5px;color:#c8d6ea;line-height:1.5}
+.auth-row input{margin-top:3px;width:16px;height:16px;accent-color:var(--cyan)}
+
+.stage-list{display:grid;gap:10px;margin:16px 0}
+.stage{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:#0a1322;transition:border-color .25s,background .25s}
+.stage .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--border2);display:grid;place-items:center;font-size:11px;color:var(--muted2);flex-shrink:0;transition:all .25s}
+.stage .label{font-size:12px;color:var(--muted)}
+.stage.active{border-color:var(--cyan);background:#0c1b2e}
+.stage.active .dot{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px var(--glow-cyan);animation:pulseDot 1.1s ease-in-out infinite}
+.stage.active .label{color:#dff6ff}
+@keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.stage.done{border-color:rgba(52,211,153,.4)}
+.stage.done .dot{border-color:var(--green);color:var(--green);background:rgba(52,211,153,.12)}
+.stage.done .label{color:#d7fbe9}
+
+.scan-progress-track{height:7px;background:#17233a;border-radius:20px;overflow:hidden;margin:4px 0 2px}
+.scan-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px;transition:width .4s ease}
+
+.website-result{padding:13px;border:1px solid var(--border);border-radius:11px;background:#0a1322;margin-top:9px;animation:resultIn .3s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes resultIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.result-title{font-size:12.5px;font-weight:700;margin-top:6px;color:#e8f1fc}
+.result-detail{font-size:10.5px;line-height:1.6;color:#aebed2;margin-top:4px;overflow-wrap:anywhere}
+.result-tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:700;background:#1b2b42;color:#cfe3ff}
+.result-tag.Review{background:#3a2f14;color:#ffe08a}
+.result-tag.Positive{background:#123326;color:#8df0c4}
+.result-tag.Info{background:#16233a;color:#a8c3e6}
+
+.target-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+.target-item{background:#0a1322;border:1px solid var(--border);border-radius:9px;padding:9px 11px}
+.target-item span{display:block;font-size:9px;color:var(--muted2);text-transform:uppercase;letter-spacing:.6px}
+.target-item strong{font-size:11.5px;color:#e4edfb;overflow-wrap:anywhere}
+
+.history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:#0a1322;margin-bottom:8px;flex-wrap:wrap;transition:border-color .2s}
+.history-row:hover{border-color:var(--border2)}
+.history-main{min-width:0}
+.history-url{font-size:12px;font-weight:650;color:#e8f1fc;overflow-wrap:anywhere}
+.history-meta{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* ---------- finding detail ---------- */
+.detail-grid{display:grid;gap:10px}
+.detail-block{border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:#0a1322}
+.detail-block span{display:block;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted2);margin-bottom:5px}
+.detail-block p{margin:0;font-size:11.5px;color:#d3dff0;line-height:1.6}
+
+/* ---------- report ---------- */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.report-preview{background:#f7f9fc;color:#172338;border-radius:12px;padding:20px;margin-top:14px}
+.report-preview h2,.report-preview h3{color:#172338}
+.report-preview p,.report-preview div{color:#40516a}
+.report-preview table{min-width:0;color:#172338}
+.report-preview th{background:#eaf0f7;color:#43536a}
+.report-preview td{color:#26364d;border-color:#d8e0ea}
+.report-preview th,.report-preview td{padding:9px 8px;font-size:10px}
+.report-brand{display:flex;align-items:center;gap:10px;border-bottom:2px solid #2878df;padding-bottom:13px;margin-bottom:14px}
+.report-logo{width:35px;height:35px;border-radius:10px;background:linear-gradient(135deg,#2878e7,#35c6df);color:white;display:grid;place-items:center;font-weight:800}
+.report-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.report-kpi{background:#eaf0f7;padding:10px;border-radius:8px}
+.report-kpi strong{display:block;font-size:20px;color:#172338}
+.report-kpi span{font-size:9px;color:#53647a}
+.progress-track{height:8px;background:#17233a;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:var(--green);border-radius:20px;transition:width .4s ease}
+.rem-row{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:12px;align-items:center;padding:13px;border:1px solid var(--border);border-radius:10px}
+.rem-meta{font-size:10px;color:var(--muted);margin-top:5px}
+.rem-select{background:#0a1322;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:9px;font-size:10px;width:100%}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:10px}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){.sidebar{width:190px}.main{padding:22px 18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .app{display:block}
+  .sidebar{width:100%;padding:12px 13px;border-right:0;border-bottom:1px solid var(--border)}
+  .brand{padding:0 3px 12px}
+  .nav-label,.sidebar-note{display:none}
+  .sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .nav-item{width:100%;min-width:0;justify-content:center;white-space:nowrap;padding:11px 6px;font-size:11px;margin:0}
+  .nav-icon{display:none}
+  .main{padding:18px 13px 30px;width:100%;overflow:hidden}
+  .topbar{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:18px}
+  .profile{padding:6px 8px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .card{padding:13px}
+  .stat-number{font-size:23px}
+  .filters{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:auto}
+  .toolbar{align-items:flex-start}
+  .actions{width:100%}
+  .actions .btn{flex:1}
+  .report-grid{grid-template-columns:1fr}
+  .report-kpis{grid-template-columns:repeat(2,1fr)}
+  .rem-row{grid-template-columns:1fr}
+  .report-preview{padding:13px}
+  .target-grid{grid-template-columns:1fr}
+}
+
+/* ---------- print ---------- */
 #scanPrintReport{display:none}
 .scan-report-head{border-bottom:3px solid #2878df;padding-bottom:14px;margin-bottom:18px}
 .scan-report-head h1{font-size:24px;margin:6px 0;color:#14243a}
@@ -48,86 +247,168 @@
 .scan-report-item strong{display:block;font-size:12px;color:#172338;margin:5px 0}
 .scan-report-item p{font-size:11px;color:#40516a;margin:4px 0;line-height:1.5}
 @media print{
- body.printing-scan #scanPrintReport{display:block!important;background:#fff!important;color:#172338!important;padding:22px!important;font-family:Arial,sans-serif!important}
- body.printing-scan #scanPrintReport *{color:#172338!important}
- body.printing-scan .app,body.printing-scan .toast{display:none!important}
- body.printing-scan{background:#fff!important}
+  body{background:white!important;color:#172338!important}
+  .sidebar,.topbar,.footer,.no-print,#scanPage,#dashboardPage,#vulnerabilitiesPage,#remediationPage,#historyPage,#aboutPage{display:none!important}
+  #reportsPage{display:block!important}
+  .app,.main{display:block!important;padding:0!important;margin:0!important;max-width:none!important}
+  .report-preview{display:block!important;background:white!important;padding:0!important;margin:0!important}
+  .report-preview *{color:#172338!important}
+  .report-preview table{width:100%!important}
+  .report-preview th{background:#eaf0f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .report-kpi{background:#eaf0f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing-scan #scanPrintReport{display:block!important;background:#fff!important;color:#172338!important;padding:22px!important;font-family:Arial,sans-serif!important}
+  body.printing-scan #scanPrintReport *{color:#172338!important}
+  body.printing-scan .app,body.printing-scan .toast{display:none!important}
+  body.printing-scan{background:#fff!important}
+  body.printing-scan #reportsPage{display:none!important}
 }
-
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SecureTrack</div><div class="brand-sub">SECURITY MANAGEMENT</div></div></div>
-  <div class="nav-label">WORKSPACE</div>
+  <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SecureTrack</div><div class="brand-sub">Assessment Platform</div></div></div>
+  <div class="nav-label">Workspace</div>
   <nav aria-label="Main navigation">
-    <button class="nav-item active" data-page="website"><span class="nav-icon">◎</span>Website Scan</button>
+    <button class="nav-item active" data-page="scan"><span class="nav-icon">◎</span>Scan Center</button>
+    <button class="nav-item" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
     <button class="nav-item" data-page="vulnerabilities"><span class="nav-icon">◈</span>Findings</button>
     <button class="nav-item" data-page="remediation"><span class="nav-icon">✓</span>Remediation</button>
     <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span>Reports</button>
+    <button class="nav-item" data-page="history"><span class="nav-icon">⟲</span>History</button>
     <button class="nav-item" data-page="about"><span class="nav-icon">ⓘ</span>About</button>
   </nav>
-  <div class="sidebar-note"><strong>Privacy-first demo</strong>Website checks run locally in your browser. No target URL is uploaded by this page.</div>
+  <div class="sidebar-note"><strong>Privacy-first</strong>Website checks run locally in your browser. No target URL is ever uploaded by this page.</div>
 </aside>
 <main class="main">
-<header class="topbar"><div><div class="eyebrow">SecureTrack workspace</div><h1 id="pageTitle">Website Scan</h1><div class="subtitle" id="pageSubtitle">Run a basic passive review and create a PDF report.</div></div></header>
+<header class="topbar"><div><div class="eyebrow">SecureTrack workspace</div><h1 id="pageTitle">Scan Center</h1><div class="subtitle" id="pageSubtitle">Run an authorised passive assessment and prepare a report.</div></div></header>
 
-<section id="dashboardPage" hidden>
-  <div class="section-title">Overview</div>
-  <div class="stats">
-    <article class="card"><div class="stat-head"><span>Total Findings</span><span class="stat-icon">◈</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-foot">Recorded findings</div></article>
-    <article class="card"><div class="stat-head"><span>Critical Risk</span><span class="stat-icon" style="color:var(--red)">!</span></div><div class="stat-number" id="criticalCount">0</div><div class="stat-foot">Requires urgent review</div></article>
-    <article class="card"><div class="stat-head"><span>In Progress</span><span class="stat-icon" style="color:var(--yellow)">◷</span></div><div class="stat-number" id="progressCount">0</div><div class="stat-foot">Remediation underway</div></article>
-    <article class="card"><div class="stat-head"><span>Resolved</span><span class="stat-icon" style="color:var(--green)">✓</span></div><div class="stat-number" id="resolvedCount">0</div><div class="stat-foot" id="resolvedPercent">0% of recorded findings</div></article>
-  </div>
-  <div class="section-title">Severity distribution</div>
-  <article class="card">
-    <div id="severityBars" style="display:grid;gap:15px"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:19px;color:var(--muted);font-size:10px"><span>🔴 Critical</span><span>🟠 High</span><span>🟡 Medium</span><span>🟢 Low</span></div>
+<!-- ============ SCAN CENTER ============ -->
+<section id="scanPage" class="page">
+  <article class="card scan-hero">
+    <div class="eyebrow">Passive assessment · local URL inspection</div>
+    <h2 style="font-size:19px;margin:9px 0 6px">Start a new assessment</h2>
+    <p class="subtitle">Enter a website URL you own or are authorised to assess. SecureTrack reviews URL-level indicators locally in this browser — it never contacts the target server.</p>
+    <form id="scanForm" style="margin-top:16px">
+      <label for="scanUrl" style="font-size:11px;color:#c4d3e6;display:block;margin-bottom:7px">Website URL</label>
+      <input class="field" id="scanUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" maxlength="2048" required>
+      <div class="auth-row">
+        <input type="checkbox" id="authCheck" required aria-describedby="authNote">
+        <label for="authCheck" id="authNote">I confirm I own this website, or am otherwise authorised to assess it. SecureTrack performs passive, read-only URL analysis only — no active testing is carried out.</label>
+      </div>
+      <button class="btn primary glow" type="submit" id="startScanBtn" disabled>Start Assessment</button>
+    </form>
   </article>
-  <div class="toolbar"><h2>Recent findings</h2><button class="btn primary" id="quickAdd">＋ Add vulnerability</button></div>
-  <section class="card table-card"><div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>CVSS</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></section>
+
+  <article class="card hoverable" id="stageCard" style="margin-top:14px;display:none" aria-live="polite">
+    <h2 style="font-size:13.5px;margin:0 0 4px">Assessment progress</h2>
+    <div class="scan-progress-track"><div class="scan-progress-fill" id="scanProgressFill"></div></div>
+    <div class="stage-list" id="stageList"></div>
+  </article>
+
+  <article class="card hoverable" id="targetCard" style="margin-top:14px;display:none">
+    <h2 style="font-size:13.5px;margin:0 0 4px">Target information</h2>
+    <div class="target-grid" id="targetGrid"></div>
+  </article>
+
+  <article class="card hoverable" id="scanResults" style="margin-top:14px" aria-live="polite">
+    <h2 style="font-size:14px;margin-top:0">Scan results</h2>
+    <p class="subtitle">Your findings and observations will appear here once an assessment completes.</p>
+  </article>
+
+  <article class="card hoverable" id="recentScansCard" style="margin-top:14px">
+    <div class="table-top" style="padding:0 0 10px"><h2 style="font-size:13.5px;margin:0">Recent assessment history</h2><span class="count"><a href="#" id="viewAllHistory" style="color:var(--cyan);text-decoration:none">View all →</a></span></div>
+    <div id="recentHistoryList"></div>
+  </article>
+
+  <article class="card hoverable" style="margin-top:14px">
+    <h2 style="font-size:13.5px;margin-top:0">What this tool can and cannot check</h2>
+    <div style="display:grid;gap:9px;font-size:11px;color:#b7c7da;line-height:1.6">
+      <div>✓ URL format, HTTPS scheme, embedded credentials, internationalised hostname and unusual port/length indicators.</div>
+      <div>✕ It cannot verify response headers, TLS configuration, exposed files, software versions, authentication or application vulnerabilities.</div>
+      <div>✕ It does not send requests to the target website. A ZAP-style active or passive network scanner requires a separate, authorised scanning backend — see About for the planned integration point.</div>
+    </div>
+  </article>
 </section>
 
-<section id="vulnerabilitiesPage" hidden>
-  <div class="toolbar"><h2>Manage security findings</h2><div class="actions"><button class="btn primary" id="addBtn">＋ Add vulnerability</button></div></div>
-  <div class="filters"><input class="field" id="searchInput" placeholder="Search by name or category..."><select class="field" id="severityFilter"><option value="All">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboardPage" class="page" hidden>
+  <div class="section-title">Overview</div>
+  <div class="stats">
+    <article class="card hoverable"><div class="stat-head"><span>Total Assessments</span><span class="stat-icon">◎</span></div><div class="stat-number" id="totalAssessments">0</div><div class="stat-foot">Saved scan history</div></article>
+    <article class="card hoverable"><div class="stat-head"><span>Total Findings</span><span class="stat-icon">◈</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-foot">Recorded findings</div></article>
+    <article class="card hoverable"><div class="stat-head"><span>Critical / High</span><span class="stat-icon" style="color:var(--red)">!</span></div><div class="stat-number" id="criticalCount">0</div><div class="stat-foot">Requires urgent review</div></article>
+    <article class="card hoverable"><div class="stat-head"><span>Resolved</span><span class="stat-icon" style="color:var(--green)">✓</span></div><div class="stat-number" id="resolvedCount">0</div><div class="stat-foot" id="resolvedPercent">0% of recorded findings</div></article>
+  </div>
+  <div class="stats" style="margin-top:13px">
+    <article class="card hoverable"><div class="stat-head"><span>Pending Remediation</span><span class="stat-icon" style="color:var(--yellow)">◷</span></div><div class="stat-number" id="pendingCount">0</div><div class="stat-foot">Pending + In Progress</div></article>
+    <article class="card hoverable"><div class="stat-head"><span>Confirmed Findings</span><span class="stat-icon">✔</span></div><div class="stat-number" id="confirmedCount">0</div><div class="stat-foot">Confidence: Confirmed</div></article>
+    <article class="card hoverable" style="grid-column:span 2"><div class="stat-head"><span>Latest reports</span><span class="stat-icon">▤</span></div><div id="latestReportsMini" style="margin-top:10px;font-size:11px;color:var(--muted)"></div></article>
+  </div>
+  <div class="section-title">Severity distribution</div>
+  <article class="card hoverable">
+    <div id="severityBars" style="display:grid;gap:14px"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:18px;color:var(--muted);font-size:10px"><span>🔴 Critical</span><span>🟠 High</span><span>🟡 Medium</span><span>🟢 Low</span><span>🔵 Informational</span></div>
+  </article>
+  <div class="toolbar"><h2>Recent findings</h2><button class="btn primary" id="quickAdd">＋ Add finding</button></div>
+  <section class="card table-card hoverable"><div class="table-wrap"><table><thead><tr><th>Finding</th><th>Severity</th><th>Confidence</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></section>
+  <div class="section-title">Recent assessment activity</div>
+  <article class="card hoverable" id="dashRecentScans"></article>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section id="vulnerabilitiesPage" class="page" hidden>
+  <div class="toolbar"><h2>Manage security findings</h2><div class="actions"><button class="btn primary" id="addBtn">＋ Add finding</button></div></div>
+  <div class="filters">
+    <input class="field" id="searchInput" placeholder="Search by name, ID or category...">
+    <select class="field" id="severityFilter"><option value="All">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Informational</option></select>
+    <select class="field" id="confidenceFilter"><option value="All">All confidence</option><option>Confirmed</option><option>Potential</option><option>Not Tested</option></select>
+  </div>
   <article class="editor-panel" id="editorPanel">
-    <div class="modal-head"><h2 id="modalTitle">Add vulnerability</h2><button type="button" class="btn" id="closeModal">Close</button></div>
+    <div class="modal-head"><h2 id="modalTitle">Add finding</h2><button type="button" class="btn" id="closeModal">Close</button></div>
     <form id="vulnerabilityForm">
       <div class="form-grid">
-        <div class="form-group full"><label for="vName">Vulnerability name *</label><input class="field" id="vName" maxlength="90" required placeholder="e.g. Missing Content Security Policy"></div>
+        <div class="form-group full"><label for="vName">Finding title *</label><input class="field" id="vName" maxlength="90" required placeholder="e.g. Missing Content Security Policy"></div>
         <div class="form-group"><label for="vCategory">Category *</label><select class="field" id="vCategory" required><option value="Web Security">Web Security</option><option value="Security Headers">Security Headers</option><option value="Network Security">Network Security</option><option value="Access Control">Access Control</option><option value="Dependency">Dependency</option><option value="Configuration">Configuration</option><option value="Other">Other</option></select></div>
-        <div class="form-group"><label for="vSeverity">Severity *</label><select class="field" id="vSeverity" required><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+        <div class="form-group"><label for="vSeverity">Severity *</label><select class="field" id="vSeverity" required><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option><option>Informational</option></select></div>
+        <div class="form-group"><label for="vConfidence">Confidence *</label><select class="field" id="vConfidence" required><option>Confirmed</option><option selected>Potential</option><option>Not Tested</option></select></div>
         <div class="form-group"><label for="vCvss">CVSS score (0.0–10.0) *</label><input class="field" id="vCvss" type="number" min="0" max="10" step="0.1" required placeholder="e.g. 5.3"></div>
-        <div class="form-group"><label for="vStatus">Status *</label><select class="field" id="vStatus" required><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
-        <div class="form-group full"><label for="vDescription">Description / recommended action</label><textarea class="field" id="vDescription" maxlength="500" placeholder="Describe the finding and suggested remediation..."></textarea></div>
+        <div class="form-group"><label for="vStatus">Assessment status *</label><select class="field" id="vStatus" required><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+        <div class="form-group full"><label for="vDescription">Description</label><textarea class="field" id="vDescription" maxlength="500" placeholder="Describe the finding..."></textarea></div>
+        <div class="form-group full"><label for="vEvidence">Evidence</label><textarea class="field" id="vEvidence" maxlength="500" placeholder="URL, request/response detail, or other observation that supports this finding..."></textarea></div>
+        <div class="form-group full"><label for="vImpact">Impact</label><textarea class="field" id="vImpact" maxlength="500" placeholder="What could happen if this is left unaddressed..."></textarea></div>
+        <div class="form-group full"><label for="vRemediation">Recommended remediation</label><textarea class="field" id="vRemediation" maxlength="500" placeholder="Steps to fix or mitigate this finding..."></textarea></div>
       </div>
-      <div class="help">Enter findings from your own practice environment or assessments you are authorised to document.</div>
+      <div class="help">Enter findings from your own practice environment or assessments you are authorised to perform.</div>
       <div class="form-actions"><button type="button" class="btn" id="cancelModal">Cancel</button><button type="submit" class="btn primary">Save finding</button></div>
     </form>
   </article>
-  <section class="card table-card"><div class="table-top"><h2>Vulnerability records</h2><span class="count" id="recordCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Finding</th><th>Category</th><th>Severity</th><th>CVSS</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vulnerabilityRows"></tbody></table></div><div class="empty" id="emptyState" hidden>No findings match your search. Add a record to get started.</div></section>
-  <p class="help">CVSS values in this demonstration are user-entered sample scores. Confirm scoring against the applicable CVSS version and assessment evidence before using in a real report.</p>
+
+  <article class="editor-panel" id="detailPanel">
+    <div class="modal-head"><h2>Finding details</h2><button type="button" class="btn" id="closeDetail">Close</button></div>
+    <div class="detail-grid" id="detailBody"></div>
+  </article>
+
+  <section class="card table-card hoverable"><div class="table-top"><h2>Findings register</h2><span class="count" id="recordCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Finding</th><th>Category</th><th>Severity</th><th>Confidence</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vulnerabilityRows"></tbody></table></div><div class="empty" id="emptyState" hidden>No findings match your filters. Add a record to get started.</div></section>
+  <p class="help">CVSS values in this demonstration are user-entered sample scores. Confirm scoring against the applicable CVSS version and assessment evidence before use in a real report.</p>
 </section>
 
-<section id="assessmentsPage" hidden><div class="section-title">Assessment workspace</div><article class="card"><h2 style="font-size:15px">Assessment categories</h2><p class="subtitle">Use these categories to organise findings from authorised assessments.</p><div class="bars" style="display:grid;gap:12px;margin-top:18px"><div>• Web security and security headers</div><div>• Network service and configuration review</div><div>• Software and dependency review</div><div>• Access control and account policy review</div><div>• SSL/TLS configuration review</div></div></article></section>
-
-<section id="remediationPage" hidden>
+<!-- ============ REMEDIATION ============ -->
+<section id="remediationPage" class="page" hidden>
  <div class="section-title">Remediation tracker</div>
  <div class="stats" style="margin-bottom:14px">
-  <article class="card"><div class="stat-head">Overall completion</div><div class="stat-number" id="remPercent">0%</div><div class="progress-track"><div class="progress-fill" id="remProgress" style="width:0%"></div></div></article>
-  <article class="card"><div class="stat-head">Pending actions</div><div class="stat-number" id="remPending">0</div><div class="stat-foot">Awaiting remediation</div></article>
-  <article class="card"><div class="stat-head">In progress</div><div class="stat-number" id="remWorking">0</div><div class="stat-foot">Currently being addressed</div></article>
-  <article class="card"><div class="stat-head">Resolved</div><div class="stat-number" id="remDone">0</div><div class="stat-foot">Marked as resolved</div></article>
+  <article class="card hoverable"><div class="stat-head">Overall completion</div><div class="stat-number" id="remPercent">0%</div><div class="progress-track"><div class="progress-fill" id="remProgress" style="width:0%"></div></div></article>
+  <article class="card hoverable"><div class="stat-head">Pending actions</div><div class="stat-number" id="remPending">0</div><div class="stat-foot">Awaiting remediation</div></article>
+  <article class="card hoverable"><div class="stat-head">In progress</div><div class="stat-number" id="remWorking">0</div><div class="stat-foot">Currently being addressed</div></article>
+  <article class="card hoverable"><div class="stat-head">Resolved</div><div class="stat-number" id="remDone">0</div><div class="stat-foot">Marked as resolved</div></article>
  </div>
- <article class="card"><h2 style="font-size:15px">Remediation actions</h2><p class="subtitle">Update a finding's status directly. Changes are saved on this device.</p><div id="remediationList" style="display:grid;gap:10px;margin-top:16px"></div></article>
+ <article class="card hoverable"><h2 style="font-size:15px">Remediation actions</h2><p class="subtitle">Update a finding's status directly. Changes are saved on this device.</p><div id="remediationList" style="display:grid;gap:10px;margin-top:16px"></div></article>
 </section>
 
-<section id="reportsPage" hidden>
+<!-- ============ REPORTS ============ -->
+<section id="reportsPage" class="page" hidden>
  <div class="toolbar"><div><h2>Assessment report</h2><div class="subtitle">Prepare a printable report from your saved findings.</div></div><div class="report-actions no-print"><button class="btn" id="refreshReportBtn">↻ Refresh preview</button><button class="btn primary" id="printReportBtn">⇩ Print / Save PDF</button></div></div>
- <article class="card no-print">
+ <article class="card no-print hoverable">
   <h2 style="font-size:14px;margin-top:0">Report details</h2>
   <div class="report-grid">
    <div class="form-group"><label for="reportOrg">Company / organisation</label><input class="field" id="reportOrg" maxlength="80" placeholder="e.g. Example Technologies"></div>
@@ -138,59 +419,40 @@
   <p class="small-note">Use only verified findings from systems you are authorised to assess. The starter records are illustrative sample data.</p>
  </article>
  <div id="reportPreview" class="report-preview"></div>
- <p class="small-note no-print">To save as PDF on Android: tap Print / Save PDF, choose “Save as PDF” in the print destination, then save the file.</p>
+ <p class="small-note no-print">To save as PDF on Android: tap Print / Save PDF, choose "Save as PDF" in the print destination, then save the file.</p>
 </section>
 
-<section id="websitePage">
-  <div class="section-title">Website security assessment</div>
-  <article class="card">
-    <div class="eyebrow">Local URL inspection</div>
-    <h2 style="font-size:19px;margin:8px 0">Scan a website address</h2>
-    <p class="subtitle">Enter a website URL to start a basic passive assessment. SecureTrack reviews URL-level indicators locally and prepares a downloadable PDF report.</p>
-    <form id="websiteForm" style="display:grid;gap:10px;margin-top:16px">
-      <label for="websiteUrl" style="font-size:11px;color:#c4d3e6">Website URL</label>
-      <input class="field" id="websiteUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" maxlength="2048" required>
-      <button class="btn primary" type="submit">Start Passive Scan</button>
-    </form>
-    <p class="small-note">Use only websites you own or are authorised to assess. This version performs passive URL inspection only; it does not crawl pages, contact the server or run active tests.</p>
-  </article>
-  <article class="card" id="websiteResults" style="margin-top:14px" aria-live="polite">
-    <h2 style="font-size:14px;margin-top:0">Scan results</h2>
-    <p class="subtitle">Your findings and observations will appear here after the scan.</p>
-  </article>
-  <article class="card" style="margin-top:14px">
-    <h2 style="font-size:14px;margin-top:0">What this tool can and cannot check</h2>
-    <div style="display:grid;gap:9px;font-size:11px;color:#b7c7da;line-height:1.6">
-      <div>✓ URL format, HTTPS scheme, embedded credentials, internationalised hostname and unusual port indicators.</div>
-      <div>✕ It cannot verify response headers, TLS configuration, exposed files, software versions, authentication or application vulnerabilities.</div>
-      <div>✕ It does not send requests to the target website. A real ZAP-style passive scanner requires a separate authorised scanning backend.</div>
-    </div>
-  </article>
+<!-- ============ HISTORY ============ -->
+<section id="historyPage" class="page" hidden>
+  <div class="toolbar"><h2>Scan history</h2><div class="actions"><button class="btn danger" id="clearHistoryBtn">Clear all</button></div></div>
+  <article class="card hoverable"><div id="historyList"></div></article>
 </section>
 
-<section id="aboutPage" hidden>
+<!-- ============ ABOUT ============ -->
+<section id="aboutPage" class="page" hidden>
   <div class="section-title">About SecureTrack</div>
-  <article class="card" style="text-align:center;padding:26px 18px">
+  <article class="card hoverable" style="text-align:center;padding:26px 18px">
     <div class="brand-mark" style="width:64px;height:64px;margin:0 auto 14px;font-size:27px;border-radius:19px">S</div>
     <h2 style="font-size:25px;margin:0">SecureTrack</h2>
-    <div class="eyebrow" style="margin-top:7px">Security Management Platform</div>
-    <p class="subtitle" style="max-width:520px;margin:14px auto 0;line-height:1.7">A web-based project for organising vulnerability findings, monitoring remediation progress, preparing assessment reports and reviewing basic website URL indicators.</p>
-    <div style="margin:22px auto 0;padding:17px;border:1px solid var(--border);border-radius:13px;max-width:430px;background:#0e1929">
+    <div class="eyebrow" style="margin-top:7px">Web Security Assessment & Vulnerability Management Platform</div>
+    <p class="subtitle" style="max-width:540px;margin:14px auto 0;line-height:1.7">A browser-based platform for running authorised passive URL assessments, documenting vulnerability findings, tracking remediation progress and preparing professional assessment reports.</p>
+    <div style="margin:22px auto 0;padding:17px;border:1px solid var(--border);border-radius:13px;max-width:430px;background:#0a1322">
       <div class="eyebrow">Created & developed by</div>
-      <div style="font-size:24px;font-weight:800;color:#78b6ff;margin-top:7px">@nyx_fahim</div>
+      <div style="font-size:24px;font-weight:800;color:#7fc1ff;margin-top:7px">@nyx_fahim</div>
       <div style="font-size:11px;color:var(--muted);margin-top:5px">Project Developer</div>
     </div>
   </article>
   <div class="report-grid" style="margin-top:13px">
-    <article class="card"><h3 style="font-size:13px;margin-top:0">Project purpose</h3><p class="subtitle" style="line-height:1.7">Developed as an internship project to demonstrate security finding documentation, risk categorisation, remediation tracking and report preparation.</p></article>
-    <article class="card"><h3 style="font-size:13px;margin-top:0">Technology stack</h3><p class="subtitle" style="line-height:1.9">HTML5 · CSS3 · JavaScript<br>Browser LocalStorage<br>GitHub Pages hosting</p></article>
-    <article class="card"><h3 style="font-size:13px;margin-top:0">Core modules</h3><p class="subtitle" style="line-height:1.9">Dashboard and findings<br>Assessment organisation<br>Remediation tracker<br>PDF-ready reports<br>Passive URL review</p></article>
-    <article class="card"><h3 style="font-size:13px;margin-top:0">Project limitations</h3><p class="subtitle" style="line-height:1.7">This is a client-side demonstration. Records are stored separately in each browser. It has no user accounts, shared database or full vulnerability scanning engine.</p></article>
+    <article class="card hoverable"><h3 style="font-size:13px;margin-top:0">Project purpose</h3><p class="subtitle" style="line-height:1.7">Built to demonstrate a realistic security assessment workflow: scanning, finding documentation, severity/confidence classification, remediation tracking and report preparation.</p></article>
+    <article class="card hoverable"><h3 style="font-size:13px;margin-top:0">Technology stack</h3><p class="subtitle" style="line-height:1.9">HTML5 · CSS3 · JavaScript<br>Browser LocalStorage<br>GitHub Pages hosting</p></article>
+    <article class="card hoverable"><h3 style="font-size:13px;margin-top:0">Supported capabilities</h3><p class="subtitle" style="line-height:1.9">Passive URL-string inspection<br>Findings register & remediation tracker<br>Scan history<br>PDF-ready reporting</p></article>
+    <article class="card hoverable"><h3 style="font-size:13px;margin-top:0">Limitations</h3><p class="subtitle" style="line-height:1.7">This is a client-side demonstration. It has no server component, user accounts or shared database, and does not perform active or network-based scanning of any kind.</p></article>
   </div>
-  <article class="card" style="margin-top:13px"><h3 style="font-size:13px;margin-top:0">Credits & acknowledgement</h3><p class="subtitle" style="line-height:1.7">Designed and developed by <strong style="color:#dceaff">@nyx_fahim</strong>. Built with HTML, CSS and JavaScript as an educational internship project. Third-party names and services, where used, remain the property of their respective owners.</p><div style="border-top:1px solid var(--border);padding-top:13px;margin-top:13px;text-align:center;color:var(--muted);font-size:10px">© 2026 SecureTrack · All project rights reserved to the developer</div></article>
+  <article class="card hoverable" style="margin-top:13px"><h3 style="font-size:13px;margin-top:0">Future backend integration</h3><p class="subtitle" style="line-height:1.7">The scan workflow is structured so a separately hosted, authorised passive-scanning backend could supply real HTTP/TLS observations in a future version. No scanning API key is ever present in this frontend code — a backend integration would require its own authenticated service.</p></article>
+  <article class="card hoverable" style="margin-top:13px"><h3 style="font-size:13px;margin-top:0">Credits & acknowledgement</h3><p class="subtitle" style="line-height:1.7">Designed and developed by <strong style="color:#dceaff">@nyx_fahim</strong>. Built with HTML, CSS and JavaScript. Third-party names and services, where referenced, remain the property of their respective owners.</p><div style="border-top:1px solid var(--border);padding-top:13px;margin-top:13px;text-align:center;color:var(--muted);font-size:10px">© 2026 SecureTrack · All project rights reserved to the developer</div></article>
 </section>
 
-<div class="footer">SecureTrack · Version 1.4 · Created by @nyx_fahim</div>
+<div class="footer">SecureTrack · Version 2.0 · Created by @nyx_fahim</div>
 </main>
 </div>
 
@@ -198,21 +460,37 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+"use strict";
 const STORAGE_KEY = "securetrack_vulnerabilities_v1";
+const HISTORY_KEY = "securetrack_scan_history_v1";
+const REPORT_KEY = "securetrack_report_details_v1";
+
 const starterData = [
- {id:"ST-001",name:"Missing Content Security Policy",category:"Web Security",severity:"High",cvss:7.4,status:"In Progress",description:"Review and configure a suitable Content Security Policy."},
- {id:"ST-002",name:"Outdated JavaScript Library",category:"Dependency",severity:"Medium",cvss:5.3,status:"Pending",description:"Review the dependency and update to a supported version."},
- {id:"ST-003",name:"Missing X-Content-Type-Options",category:"Security Headers",severity:"Medium",cvss:5.0,status:"Resolved",description:"Configure the appropriate response header."},
- {id:"ST-004",name:"Weak Password Policy",category:"Access Control",severity:"Critical",cvss:9.1,status:"Pending",description:"Review password policy and access controls."},
- {id:"ST-005",name:"Server Information Disclosure",category:"Configuration",severity:"Low",cvss:3.1,status:"Resolved",description:"Limit unnecessary server banner information."}
+ {id:"ST-001",name:"Missing Content Security Policy",category:"Web Security",severity:"High",confidence:"Confirmed",cvss:7.4,status:"In Progress",description:"The application does not return a Content-Security-Policy header.",evidence:"No CSP header observed in sample review notes for this environment.",impact:"Increases exposure to cross-site scripting and data injection attacks if untrusted content is ever rendered.",remediation:"Define and deploy a restrictive Content-Security-Policy header; test thoroughly before enforcing."},
+ {id:"ST-002",name:"Outdated JavaScript Library",category:"Dependency",severity:"Medium",confidence:"Potential",cvss:5.3,status:"Pending",description:"A front-end dependency appears to be several versions behind the latest release.",evidence:"Version string found in bundled script comments.",impact:"Older library versions may carry publicly known, patched vulnerabilities.",remediation:"Review the dependency changelog and update to a currently supported version."},
+ {id:"ST-003",name:"Missing X-Content-Type-Options",category:"Security Headers",severity:"Medium",confidence:"Confirmed",cvss:5.0,status:"Resolved",description:"The X-Content-Type-Options response header was not present.",evidence:"Header absent from sample response capture.",impact:"Can allow MIME-sniffing in some older browsers, increasing content-type confusion risk.",remediation:"Set X-Content-Type-Options: nosniff on all responses."},
+ {id:"ST-004",name:"Weak Password Policy",category:"Access Control",severity:"Critical",confidence:"Confirmed",cvss:9.1,status:"Pending",description:"The account system reportedly accepts short, low-complexity passwords.",evidence:"Noted during authorised account policy review.",impact:"Significantly increases risk of credential stuffing and brute-force account takeover.",remediation:"Enforce a stronger password policy and consider multi-factor authentication."},
+ {id:"ST-005",name:"Server Information Disclosure",category:"Configuration",severity:"Low",confidence:"Potential",cvss:3.1,status:"Resolved",description:"A server banner may reveal more version detail than necessary.",evidence:"Observed in sample configuration notes.",impact:"Minor reconnaissance value to an attacker; rarely exploitable alone.",remediation:"Limit unnecessary server banner / version information."}
 ];
-let findings = loadFindings();
-let editingId = null;
+
+function migrateFinding(x){
+ return {
+  id:x.id, name:x.name, category:x.category||"Other",
+  severity:x.severity||"Medium",
+  confidence:x.confidence||"Not Tested",
+  cvss:Number.isFinite(Number(x.cvss))?Number(x.cvss):0,
+  status:x.status||"Pending",
+  description:x.description||"",
+  evidence:x.evidence||"",
+  impact:x.impact||"",
+  remediation:x.remediation||x.description||""
+ };
+}
 
 function loadFindings(){
  try{
   const saved = localStorage.getItem(STORAGE_KEY);
-  if(saved !== null){const parsed=JSON.parse(saved);if(Array.isArray(parsed) && parsed.length>0)return parsed;}
+  if(saved !== null){const parsed=JSON.parse(saved);if(Array.isArray(parsed) && parsed.length>0)return parsed.map(migrateFinding);}
  }catch(error){console.warn("Could not read saved records",error);}
  return starterData.map(item=>({...item}));
 }
@@ -220,46 +498,90 @@ function saveFindings(){
  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(findings));}
  catch(error){showToast("Could not save. Check browser storage permissions.");}
 }
+function loadHistory(){
+ try{
+  const saved=localStorage.getItem(HISTORY_KEY);
+  if(saved!==null){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed;}
+ }catch(error){console.warn("Could not read scan history",error);}
+ return [];
+}
+function saveHistory(){
+ try{localStorage.setItem(HISTORY_KEY,JSON.stringify(scanHistory));}
+ catch(error){showToast("Could not save scan history.");}
+}
+
+let findings = loadFindings();
+let scanHistory = loadHistory();
+let editingId = null;
+
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function severityClass(severity){return String(severity).toLowerCase();}
+function confidenceClass(confidence){return String(confidence).toLowerCase().replace(/\s+/g,"");}
 function statusHTML(status){
  if(status==="Resolved")return '<span class="pill low">Resolved</span>';
  if(status==="In Progress")return '<span class="pill medium">In Progress</span>';
  return '<span class="pill high">Pending</span>';
 }
+function showToast(message){
+ const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
+ clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+/* ---------- render ---------- */
 function render(){
  const total=findings.length;
- const critical=findings.filter(x=>x.severity==="Critical").length;
- const progress=findings.filter(x=>x.status==="In Progress").length;
+ const critical=findings.filter(x=>x.severity==="Critical"||x.severity==="High").length;
  const resolved=findings.filter(x=>x.status==="Resolved").length;
+ const pending=findings.filter(x=>x.status==="Pending"||x.status==="In Progress").length;
+ const confirmed=findings.filter(x=>x.confidence==="Confirmed").length;
+ document.getElementById("totalAssessments").textContent=scanHistory.length;
  document.getElementById("totalCount").textContent=total;
  document.getElementById("criticalCount").textContent=critical;
- document.getElementById("progressCount").textContent=progress;
  document.getElementById("resolvedCount").textContent=resolved;
  document.getElementById("resolvedPercent").textContent=(total?Math.round(resolved/total*100):0)+"% of recorded findings";
- const levels=["Critical","High","Medium","Low"];
- const colors={Critical:"var(--red)",High:"var(--orange)",Medium:"var(--yellow)",Low:"var(--green)"};
+ document.getElementById("pendingCount").textContent=pending;
+ document.getElementById("confirmedCount").textContent=confirmed;
+
+ const recentReports=scanHistory.slice(-3).reverse();
+ document.getElementById("latestReportsMini").innerHTML=recentReports.length?recentReports.map(r=>`<div style="margin-bottom:6px;overflow-wrap:anywhere">• ${escapeHTML(r.url)} <span style="color:#5c7093">(${new Date(r.date).toLocaleDateString()})</span></div>`).join(""):"No assessment reports generated yet.";
+
+ const levels=["Critical","High","Medium","Low","Informational"];
+ const colors={Critical:"var(--red)",High:"var(--orange)",Medium:"var(--yellow)",Low:"var(--green)",Informational:"var(--blue)"};
  document.getElementById("severityBars").innerHTML=levels.map(level=>{
   const count=findings.filter(x=>x.severity===level).length;
   const width=total?count/total*100:0;
-  return `<div style="display:grid;grid-template-columns:76px 1fr 25px;align-items:center;gap:10px;font-size:11px;color:#b6c5d8"><span>${level}</span><div style="height:8px;border-radius:20px;background:#243249;overflow:hidden"><div style="height:100%;width:${width}%;background:${colors[level]};border-radius:20px"></div></div><strong>${count}</strong></div>`;
+  return `<div style="display:grid;grid-template-columns:88px 1fr 25px;align-items:center;gap:10px;font-size:11px;color:#b6c5d8"><span>${level}</span><div style="height:8px;border-radius:20px;background:#17233a;overflow:hidden"><div style="height:100%;width:${width}%;background:${colors[level]};border-radius:20px;transition:width .5s ease"></div></div><strong>${count}</strong></div>`;
  }).join("");
+
  const recent=findings.slice(-5).reverse();
- document.getElementById("recentRows").innerHTML=recent.length?recent.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td><span class="pill ${severityClass(x.severity)}">${escapeHTML(x.severity)}</span></td><td>${Number(x.cvss).toFixed(1)}</td><td>${statusHTML(x.status)}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No findings recorded yet.</td></tr>';
+ document.getElementById("recentRows").innerHTML=recent.length?recent.map(x=>`<tr><td data-open="${escapeHTML(x.id)}">${escapeHTML(x.name)}</td><td><span class="pill ${severityClass(x.severity)}">${escapeHTML(x.severity)}</span></td><td><span class="pill ${confidenceClass(x.confidence)}">${escapeHTML(x.confidence)}</span></td><td>${statusHTML(x.status)}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No findings recorded yet.</td></tr>';
+
+ const recentScans=scanHistory.slice(-5).reverse();
+ document.getElementById("dashRecentScans").innerHTML=recentScans.length?recentScans.map(r=>`<div class="history-row"><div class="history-main"><div class="history-url">${escapeHTML(r.url)}</div><div class="history-meta">${new Date(r.date).toLocaleString()} · ${r.reviewCount} review indicator(s) · ${r.positiveCount} positive observation(s)</div></div></div>`).join(""):'<div class="empty">No assessments recorded yet.</div>';
+
  renderVulnerabilityTable();
  renderRemediation();
  renderReportSummary();
+ renderHistory();
+ renderRecentHistory();
 }
+
 function renderVulnerabilityTable(){
  const query=document.getElementById("searchInput").value.trim().toLowerCase();
  const severity=document.getElementById("severityFilter").value;
- const filtered=findings.filter(x=>(x.name.toLowerCase().includes(query)||x.category.toLowerCase().includes(query))&&(severity==="All"||x.severity===severity));
+ const confidence=document.getElementById("confidenceFilter").value;
+ const filtered=findings.filter(x=>
+  (x.name.toLowerCase().includes(query)||x.category.toLowerCase().includes(query)||x.id.toLowerCase().includes(query)) &&
+  (severity==="All"||x.severity===severity) &&
+  (confidence==="All"||x.confidence===confidence)
+ );
  document.getElementById("recordCount").textContent=filtered.length+" record"+(filtered.length===1?"":"s");
  document.getElementById("emptyState").hidden=filtered.length!==0;
- document.getElementById("vulnerabilityRows").innerHTML=filtered.map(x=>`<tr><td>${escapeHTML(x.name)}<div style="color:#8193aa;font-size:9px;margin-top:4px">${escapeHTML(x.id)}</div></td><td>${escapeHTML(x.category)}</td><td><span class="pill ${severityClass(x.severity)}">${escapeHTML(x.severity)}</span></td><td>${Number(x.cvss).toFixed(1)}</td><td>${statusHTML(x.status)}</td><td><div class="row-actions"><button class="mini" data-edit="${escapeHTML(x.id)}">Edit</button><button class="mini delete" data-delete="${escapeHTML(x.id)}">Delete</button></div></td></tr>`).join("");
+ document.getElementById("vulnerabilityRows").innerHTML=filtered.map(x=>`<tr><td data-open="${escapeHTML(x.id)}">${escapeHTML(x.name)}<div style="color:#75869f;font-size:9px;margin-top:4px">${escapeHTML(x.id)}</div></td><td>${escapeHTML(x.category)}</td><td><span class="pill ${severityClass(x.severity)}">${escapeHTML(x.severity)}</span></td><td><span class="pill ${confidenceClass(x.confidence)}">${escapeHTML(x.confidence)}</span></td><td>${statusHTML(x.status)}</td><td><div class="row-actions"><button class="mini" data-edit="${escapeHTML(x.id)}">Edit</button><button class="mini delete" data-delete="${escapeHTML(x.id)}">Delete</button></div></td></tr>`).join("");
 }
+
 function renderRemediation(){
  const total=findings.length, done=findings.filter(x=>x.status==="Resolved").length;
  const pending=findings.filter(x=>x.status==="Pending").length, working=findings.filter(x=>x.status==="In Progress").length;
@@ -271,6 +593,7 @@ function renderRemediation(){
  document.getElementById("remDone").textContent=done;
  document.getElementById("remediationList").innerHTML=findings.length?findings.map(x=>`<div class="rem-row"><div><strong style="font-size:12px">${escapeHTML(x.name)}</strong><div class="rem-meta">${escapeHTML(x.id)} · ${escapeHTML(x.category)} · ${escapeHTML(x.severity)} · CVSS ${Number(x.cvss).toFixed(1)}</div></div><select class="rem-select" data-status="${escapeHTML(x.id)}" aria-label="Update status for ${escapeHTML(x.name)}"><option ${x.status==="Pending"?"selected":""}>Pending</option><option ${x.status==="In Progress"?"selected":""}>In Progress</option><option ${x.status==="Resolved"?"selected":""}>Resolved</option></select></div>`).join(""):'<div class="empty">No findings to track.</div>';
 }
+
 function reportDetails(){
  return {org:document.getElementById("reportOrg").value.trim()||"Not specified",author:document.getElementById("reportAuthor").value.trim()||"Not specified",title:document.getElementById("reportTitle").value.trim()||"Security Vulnerability Assessment",scope:document.getElementById("reportScope").value.trim()||"Not specified"};
 }
@@ -279,33 +602,41 @@ function renderReportSummary(){
  const count=s=>findings.filter(x=>x.severity===s).length;
  const resolved=findings.filter(x=>x.status==="Resolved").length;
  const pct=total?Math.round(resolved/total*100):0;
- const rows=findings.map(x=>`<tr><td>${escapeHTML(x.id)}</td><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.category)}</td><td>${escapeHTML(x.severity)}</td><td>${Number(x.cvss).toFixed(1)}</td><td>${escapeHTML(x.status)}</td></tr>`).join("");
+ const rows=findings.map(x=>`<tr><td>${escapeHTML(x.id)}</td><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.category)}</td><td>${escapeHTML(x.severity)}</td><td>${escapeHTML(x.confidence)}</td><td>${Number(x.cvss).toFixed(1)}</td><td>${escapeHTML(x.status)}</td></tr>`).join("");
  const recommendations=[];
- if(count("Critical")+count("High")>0)recommendations.push("Prioritise review and remediation of Critical and High severity findings.");
+ if(count("Critical")+count("High")>0)recommendations.push("Prioritise review and remediation of Critical and High severity findings first.");
  if(findings.some(x=>x.status==="Pending"))recommendations.push("Assign an owner and target date to all Pending findings.");
  if(findings.some(x=>x.status==="In Progress"))recommendations.push("Track work in progress and verify fixes before marking findings Resolved.");
+ if(findings.some(x=>x.confidence==="Potential"))recommendations.push("Manually verify all Potential-confidence findings before treating them as confirmed.");
  if(!recommendations.length)recommendations.push("Continue periodic reviews and validate that resolved items remain corrected.");
  document.getElementById("reportPreview").innerHTML=`
-  <div class="report-brand"><div class="report-logo">S</div><div><div style="font-size:19px;font-weight:800;color:#172338">SecureTrack</div><div style="font-size:9px;letter-spacing:1.5px;color:#64748b">SECURITY MANAGEMENT</div></div><div style="margin-left:auto;text-align:right;font-size:9px;color:#64748b">PROJECT REPORT<br>${new Date().toLocaleDateString()}</div></div>
+  <div class="report-brand"><div class="report-logo">S</div><div><div style="font-size:19px;font-weight:800;color:#172338">SecureTrack</div><div style="font-size:9px;letter-spacing:1.5px;color:#64748b">SECURITY ASSESSMENT REPORT</div></div><div style="margin-left:auto;text-align:right;font-size:9px;color:#64748b">GENERATED<br>${new Date().toLocaleDateString()}</div></div>
   <h2 style="font-size:21px;margin:8px 0">${escapeHTML(d.title)}</h2><p style="font-size:11px;margin:4px 0 13px">Organisation: <strong>${escapeHTML(d.org)}</strong> &nbsp; | &nbsp; Prepared by: <strong>${escapeHTML(d.author)}</strong><br>Scope: ${escapeHTML(d.scope)}</p>
-  <h3 style="font-size:13px;margin:18px 0 8px">1. Executive summary</h3><p style="font-size:11px;line-height:1.6">This report summarises ${total} recorded vulnerability finding(s) in the SecureTrack demonstration workspace. ${count("Critical")} Critical, ${count("High")} High, ${count("Medium")} Medium and ${count("Low")} Low severity finding(s) are currently recorded. Remediation completion is ${pct}%.</p>
+  <h3 style="font-size:13px;margin:18px 0 8px">1. Methodology</h3><p style="font-size:11px;line-height:1.6">Findings below are drawn from the SecureTrack findings register, populated from manual entry and/or SecureTrack's local, passive URL-string assessments. No active exploitation or network-based testing was performed as part of generating this report.</p>
+  <h3 style="font-size:13px;margin:18px 0 8px">2. Executive summary</h3><p style="font-size:11px;line-height:1.6">This report summarises ${total} recorded finding(s). ${count("Critical")} Critical, ${count("High")} High, ${count("Medium")} Medium, ${count("Low")} Low and ${count("Informational")} Informational severity finding(s) are currently recorded. Remediation completion is ${pct}%.</p>
   <div class="report-kpis"><div class="report-kpi"><strong>${total}</strong><span>Total findings</span></div><div class="report-kpi"><strong>${count("Critical")}</strong><span>Critical</span></div><div class="report-kpi"><strong>${count("High")}</strong><span>High</span></div><div class="report-kpi"><strong>${pct}%</strong><span>Resolved</span></div></div>
-  <h3 style="font-size:13px;margin:18px 0 8px">2. Severity and remediation summary</h3><p style="font-size:11px;line-height:1.7">Critical: ${count("Critical")} &nbsp; High: ${count("High")} &nbsp; Medium: ${count("Medium")} &nbsp; Low: ${count("Low")}<br>Pending: ${findings.filter(x=>x.status==="Pending").length} &nbsp; In Progress: ${findings.filter(x=>x.status==="In Progress").length} &nbsp; Resolved: ${resolved}</p>
-  <h3 style="font-size:13px;margin:18px 0 8px">3. Finding register</h3>
-  <table><thead><tr><th>ID</th><th>Finding</th><th>Category</th><th>Severity</th><th>CVSS</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No findings recorded.</td></tr>'}</tbody></table>
-  <h3 style="font-size:13px;margin:18px 0 8px">4. Recommended next steps</h3><ul style="font-size:11px;line-height:1.8;padding-left:18px">${recommendations.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul>
-  <p style="font-size:9px;line-height:1.5;border-top:1px solid #d8e0ea;padding-top:10px;margin-top:20px"><strong>Important:</strong> This report is generated from records entered into SecureTrack. Sample records are illustrative and are not evidence of a real security assessment. Validate findings, severity ratings and remediation status before external or operational use.</p>
-  <div style="font-size:9px;color:#64748b;margin-top:14px">SecureTrack · Internship Project Demonstration · Generated ${new Date().toLocaleString()}</div>`;
+  <h3 style="font-size:13px;margin:18px 0 8px">3. Severity distribution</h3><p style="font-size:11px;line-height:1.7">Critical: ${count("Critical")} &nbsp; High: ${count("High")} &nbsp; Medium: ${count("Medium")} &nbsp; Low: ${count("Low")} &nbsp; Informational: ${count("Informational")}<br>Pending: ${findings.filter(x=>x.status==="Pending").length} &nbsp; In Progress: ${findings.filter(x=>x.status==="In Progress").length} &nbsp; Resolved: ${resolved}</p>
+  <h3 style="font-size:13px;margin:18px 0 8px">4. Detailed findings</h3>
+  <table><thead><tr><th>ID</th><th>Finding</th><th>Category</th><th>Severity</th><th>Confidence</th><th>CVSS</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="7">No findings recorded.</td></tr>'}</tbody></table>
+  <h3 style="font-size:13px;margin:18px 0 8px">5. Recommended remediation</h3><ul style="font-size:11px;line-height:1.8;padding-left:18px">${recommendations.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul>
+  <h3 style="font-size:13px;margin:18px 0 8px">6. Assessment limitations</h3><p style="font-size:11px;line-height:1.6">This report is generated from records entered into SecureTrack. Illustrative sample records are not evidence of a real assessment. SecureTrack's own scanning is limited to local, passive URL-string inspection and does not confirm server-side behaviour. Validate every finding, severity rating and remediation status before external or operational use.</p>
+  <div style="font-size:9px;color:#64748b;margin-top:14px;border-top:1px solid #d8e0ea;padding-top:10px">SecureTrack v2.0 · Created by @nyx_fahim · Generated ${new Date().toLocaleString()}</div>`;
 }
+
 function openModal(item=null){
  editingId=item?item.id:null;
- document.getElementById("modalTitle").textContent=item?"Edit vulnerability":"Add vulnerability";
+ document.getElementById("modalTitle").textContent=item?"Edit finding":"Add finding";
  document.getElementById("vName").value=item?item.name:"";
  document.getElementById("vCategory").value=item?item.category:"Web Security";
  document.getElementById("vSeverity").value=item?item.severity:"Medium";
+ document.getElementById("vConfidence").value=item?item.confidence:"Potential";
  document.getElementById("vCvss").value=item?item.cvss:"";
  document.getElementById("vStatus").value=item?item.status:"Pending";
  document.getElementById("vDescription").value=item?item.description||"":"";
+ document.getElementById("vEvidence").value=item?item.evidence||"":"";
+ document.getElementById("vImpact").value=item?item.impact||"":"";
+ document.getElementById("vRemediation").value=item?item.remediation||"":"";
+ document.getElementById("detailPanel").classList.remove("open");
  const panel=document.getElementById("editorPanel");
  panel.classList.add("open");
  panel.scrollIntoView({behavior:"smooth",block:"start"});
@@ -315,54 +646,99 @@ function closeModal(){
  document.getElementById("vulnerabilityForm").reset();
  editingId=null;
 }
-function showToast(message){
- const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
- clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2400);
+function openDetail(item){
+ document.getElementById("editorPanel").classList.remove("open");
+ document.getElementById("detailBody").innerHTML=`
+  <div class="detail-block"><span>Finding ID</span><p>${escapeHTML(item.id)}</p></div>
+  <div class="detail-block"><span>Title</span><p>${escapeHTML(item.name)}</p></div>
+  <div class="detail-block"><span>Category</span><p>${escapeHTML(item.category)}</p></div>
+  <div class="detail-block"><span>Severity</span><p><span class="pill ${severityClass(item.severity)}">${escapeHTML(item.severity)}</span></p></div>
+  <div class="detail-block"><span>Confidence</span><p><span class="pill ${confidenceClass(item.confidence)}">${escapeHTML(item.confidence)}</span></p></div>
+  <div class="detail-block"><span>CVSS</span><p>${Number(item.cvss).toFixed(1)}</p></div>
+  <div class="detail-block"><span>Assessment status</span><p>${escapeHTML(item.status)}</p></div>
+  <div class="detail-block"><span>Description</span><p>${escapeHTML(item.description)||"—"}</p></div>
+  <div class="detail-block"><span>Evidence</span><p>${escapeHTML(item.evidence)||"—"}</p></div>
+  <div class="detail-block"><span>Impact</span><p>${escapeHTML(item.impact)||"—"}</p></div>
+  <div class="detail-block"><span>Recommended remediation</span><p>${escapeHTML(item.remediation)||"—"}</p></div>`;
+ const panel=document.getElementById("detailPanel");
+ panel.classList.add("open");
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
+
 function switchPage(page){
- const pages=["dashboard","vulnerabilities","assessments","remediation","reports","website","about"];
+ const pages=["scan","dashboard","vulnerabilities","remediation","reports","history","about"];
  pages.forEach(name=>document.getElementById(name+"Page").hidden=name!==page);
  document.querySelectorAll(".nav-item").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
- const titles={dashboard:["Dashboard","Monitor findings and remediation progress in one place."],vulnerabilities:["Findings","Add, search, edit and manage security findings."],assessments:["Assessments","Organise findings from authorised security reviews."],remediation:["Remediation","Track the progress of security fixes."],reports:["Reports","Review the current project data summary."],website:["Website Scan","Run a basic passive review and create a PDF report."],about:["About & Credits","Project information, technology stack and developer credits."]};
+ const titles={
+  scan:["Scan Center","Run an authorised passive assessment and prepare a report."],
+  dashboard:["Dashboard","Monitor findings and remediation progress in one place."],
+  vulnerabilities:["Findings","Add, search, filter and manage security findings."],
+  remediation:["Remediation","Track the progress of security fixes."],
+  reports:["Reports","Review the current project data summary."],
+  history:["Scan History","Review and manage past assessments."],
+  about:["About & Credits","Project information, technology stack and developer credits."]
+ };
  document.getElementById("pageTitle").textContent=titles[page][0];
  document.getElementById("pageSubtitle").textContent=titles[page][1];
+ if(page==="vulnerabilities"){document.getElementById("editorPanel").classList.remove("open");document.getElementById("detailPanel").classList.remove("open");}
 }
+
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>switchPage(button.dataset.page)));
 document.getElementById("addBtn").addEventListener("click",()=>openModal());
 document.getElementById("quickAdd").addEventListener("click",()=>{switchPage("vulnerabilities");openModal();});
 document.getElementById("closeModal").addEventListener("click",closeModal);
 document.getElementById("cancelModal").addEventListener("click",closeModal);
+document.getElementById("closeDetail").addEventListener("click",()=>document.getElementById("detailPanel").classList.remove("open"));
 document.getElementById("searchInput").addEventListener("input",renderVulnerabilityTable);
 document.getElementById("severityFilter").addEventListener("change",renderVulnerabilityTable);
+document.getElementById("confidenceFilter").addEventListener("change",renderVulnerabilityTable);
+document.getElementById("viewAllHistory").addEventListener("click",e=>{e.preventDefault();switchPage("history");});
 
 document.getElementById("vulnerabilityForm").addEventListener("submit",event=>{
  event.preventDefault();
  const name=document.getElementById("vName").value.trim();
  const cvss=Number(document.getElementById("vCvss").value);
- if(!name){showToast("Enter a vulnerability name.");return;}
+ if(!name){showToast("Enter a finding title.");return;}
  if(!Number.isFinite(cvss)||cvss<0||cvss>10){showToast("CVSS must be between 0.0 and 10.0.");return;}
- const record={id:editingId||("ST-"+Date.now().toString().slice(-8)),name,category:document.getElementById("vCategory").value,severity:document.getElementById("vSeverity").value,cvss,status:document.getElementById("vStatus").value,description:document.getElementById("vDescription").value.trim()};
- if(editingId){findings=findings.map(x=>x.id===editingId?record:x);showToast("Vulnerability updated.");}
- else{findings.push(record);showToast("Vulnerability added.");}
+ const record={
+  id:editingId||("ST-"+Date.now().toString().slice(-8)),
+  name,category:document.getElementById("vCategory").value,
+  severity:document.getElementById("vSeverity").value,
+  confidence:document.getElementById("vConfidence").value,
+  cvss,status:document.getElementById("vStatus").value,
+  description:document.getElementById("vDescription").value.trim(),
+  evidence:document.getElementById("vEvidence").value.trim(),
+  impact:document.getElementById("vImpact").value.trim(),
+  remediation:document.getElementById("vRemediation").value.trim()
+ };
+ if(editingId){findings=findings.map(x=>x.id===editingId?record:x);showToast("Finding updated.");}
+ else{findings.push(record);showToast("Finding added.");}
  saveFindings();render();closeModal();
 });
 
 document.addEventListener("click",event=>{
+ const openCell=event.target.closest("[data-open]");
+ if(openCell){const item=findings.find(x=>x.id===openCell.dataset.open);if(item){openDetail(item);}return;}
  const editButton=event.target.closest("[data-edit]");
  if(editButton){const item=findings.find(x=>x.id===editButton.dataset.edit);if(item){switchPage("vulnerabilities");openModal(item);}return;}
  const deleteButton=event.target.closest("[data-delete]");
- if(deleteButton){const item=findings.find(x=>x.id===deleteButton.dataset.delete);if(item&&confirm("Delete '"+item.name+"'? This cannot be undone.")){findings=findings.filter(x=>x.id!==item.id);saveFindings();render();showToast("Vulnerability deleted.");}}
+ if(deleteButton){const item=findings.find(x=>x.id===deleteButton.dataset.delete);if(item&&confirm("Delete '"+item.name+"'? This cannot be undone.")){findings=findings.filter(x=>x.id!==item.id);saveFindings();render();showToast("Finding deleted.");}return;}
+ const openReport=event.target.closest("[data-open-report]");
+ if(openReport){const entry=scanHistory.find(x=>x.id===openReport.dataset.openReport);if(entry){printHistoryReport(entry);}return;}
+ const deleteHistory=event.target.closest("[data-delete-history]");
+ if(deleteHistory){if(confirm("Delete this assessment from history? This cannot be undone.")){scanHistory=scanHistory.filter(x=>x.id!==deleteHistory.dataset.deleteHistory);saveHistory();render();showToast("Assessment removed from history.");}return;}
 });
 document.addEventListener("change",event=>{
  const select=event.target.closest("[data-status]");
  if(select){const id=select.dataset.status;findings=findings.map(x=>x.id===id?{...x,status:select.value}:x);saveFindings();render();showToast("Remediation status updated.");}
 });
+
 function saveReportDetails(){
  const details={org:document.getElementById("reportOrg").value,author:document.getElementById("reportAuthor").value,title:document.getElementById("reportTitle").value,scope:document.getElementById("reportScope").value};
- try{localStorage.setItem("securetrack_report_details_v1",JSON.stringify(details));}catch(e){}
+ try{localStorage.setItem(REPORT_KEY,JSON.stringify(details));}catch(e){}
  renderReportSummary();
 }
-try{const details=JSON.parse(localStorage.getItem("securetrack_report_details_v1")||"{}");
+try{const details=JSON.parse(localStorage.getItem(REPORT_KEY)||"{}");
  document.getElementById("reportOrg").value=details.org||"";
  document.getElementById("reportAuthor").value=details.author||"";
  document.getElementById("reportTitle").value=details.title||"Security Vulnerability Assessment";
@@ -371,67 +747,152 @@ try{const details=JSON.parse(localStorage.getItem("securetrack_report_details_v1
 ["reportOrg","reportAuthor","reportTitle","reportScope"].forEach(id=>document.getElementById(id).addEventListener("input",saveReportDetails));
 document.getElementById("refreshReportBtn").addEventListener("click",()=>{renderReportSummary();showToast("Report preview refreshed.");});
 document.getElementById("printReportBtn").addEventListener("click",()=>{renderReportSummary();window.print();});
+document.getElementById("clearHistoryBtn").addEventListener("click",()=>{
+ if(!scanHistory.length){showToast("History is already empty.");return;}
+ if(confirm("Clear all scan history? This cannot be undone.")){scanHistory=[];saveHistory();render();showToast("Scan history cleared.");}
+});
 
-// Passive URL review: intentionally performs no network request to the submitted site.
+/* ---------- History rendering ---------- */
+function historyRowHTML(entry){
+ return `<div class="history-row"><div class="history-main"><div class="history-url">${escapeHTML(entry.url)}</div><div class="history-meta">${new Date(entry.date).toLocaleString()} · ${entry.reviewCount} review indicator(s) · ${entry.positiveCount} positive · ${entry.status}</div></div><div class="row-actions"><button class="mini" data-open-report="${escapeHTML(entry.id)}">Open report</button><button class="mini delete" data-delete-history="${escapeHTML(entry.id)}">Delete</button></div></div>`;
+}
+function renderHistory(){
+ const list=document.getElementById("historyList");
+ const sorted=[...scanHistory].reverse();
+ list.innerHTML=sorted.length?sorted.map(historyRowHTML).join(""):'<div class="empty">No assessments recorded yet. Run a scan from the Scan Center.</div>';
+}
+function renderRecentHistory(){
+ const list=document.getElementById("recentHistoryList");
+ const sorted=[...scanHistory].slice(-4).reverse();
+ list.innerHTML=sorted.length?sorted.map(historyRowHTML).join(""):'<div class="empty">No assessments yet — run your first scan above.</div>';
+}
+function printHistoryReport(entry){
+ const generated=new Date(entry.date).toLocaleString();
+ const report=document.getElementById("scanPrintReport");
+ report.innerHTML=`<div class="scan-report-head"><div style="font-size:11px;letter-spacing:2px;color:#2878df;font-weight:bold">SECURETRACK · WEB SECURITY ASSESSMENT</div><h1>Passive Website Assessment Report</h1><div style="font-size:12px;color:#53647a">Prepared by SecureTrack · Created by @nyx_fahim</div></div><div class="scan-report-meta"><div><b>Target URL</b><br>${escapeHTML(entry.url)}</div><div><b>Generated</b><br>${escapeHTML(generated)}</div><div><b>Review indicators</b><br>${entry.reviewCount}</div><div><b>Positive observations</b><br>${entry.positiveCount}</div></div><h2 style="font-size:17px">Assessment observations</h2>${entry.findings.map((item,i)=>`<div class="scan-report-item"><span style="font-size:9px;font-weight:bold;text-transform:uppercase;color:#53647a">${escapeHTML(item.level)} · Observation ${i+1}</span><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML(item.detail)}</p></div>`).join("")}<h2 style="font-size:17px;margin-top:20px">Scope and limitations</h2><p style="font-size:11px;line-height:1.6;color:#40516a">This report was generated from the URL string supplied by the user. The application did not send network requests, crawl pages, inspect HTTP response headers, validate TLS certificates, enumerate files, identify software versions or test application behaviour. Therefore, this report is not a full vulnerability scan and cannot confirm that the target website is secure or vulnerable. Review indicators require manual verification by an authorised assessor.</p><p style="font-size:10px;color:#718096;border-top:1px solid #d8e0ea;padding-top:12px;margin-top:24px">SecureTrack v2.0 · Created by @nyx_fahim</p>`;
+ document.body.classList.add("printing-scan");
+ window.print();
+}
+window.addEventListener("afterprint",()=>document.body.classList.remove("printing-scan"));
+
+/* ---------- Scan Center workflow ---------- */
+const STAGES=["URL Validation","Target Information","Passive URL Inspection","Security Observation Analysis","Findings Classification","Report Preparation"];
+let lastWebsiteScan=null;
+
+document.getElementById("authCheck").addEventListener("change",function(){
+ document.getElementById("startScanBtn").disabled=!this.checked;
+});
+
 function addUrlFinding(list, level, title, detail){list.push({level,title,detail});}
 function inspectWebsiteUrl(raw){
  let url;
  try{url=new URL(raw.trim());}catch(e){throw new Error("Enter a valid complete URL, for example https://example.com");}
  if(!["http:","https:"].includes(url.protocol))throw new Error("Only HTTP and HTTPS website URLs are accepted.");
- const findings=[];
- if(url.protocol==="https:")addUrlFinding(findings,"Positive","HTTPS scheme present","The supplied address begins with HTTPS. This tool does not verify the certificate or TLS configuration.");
- else addUrlFinding(findings,"Review","HTTP rather than HTTPS","The address uses HTTP. HTTPS is recommended to protect data in transit; confirm the site's intended configuration.");
- if(url.username||url.password)addUrlFinding(findings,"Review","Credentials embedded in URL","The address contains user-info before the hostname. Avoid sharing URLs containing usernames or passwords.");
- else addUrlFinding(findings,"Positive","No embedded URL credentials","No username or password was found in the URL string.");
- if(url.hostname.startsWith("xn--")||url.hostname.split(".").some(part=>part.startsWith("xn--")))addUrlFinding(findings,"Review","Punycode hostname detected","Internationalised domain encoding is present. Verify the domain spelling and intended destination carefully.");
- else addUrlFinding(findings,"Info","No Punycode label detected","No Punycode hostname label was found in the supplied URL.");
+ const list=[];
+ if(url.protocol==="https:")addUrlFinding(list,"Positive","HTTPS scheme present","The supplied address begins with HTTPS. This tool does not verify the certificate or TLS configuration.");
+ else addUrlFinding(list,"Review","HTTP rather than HTTPS","The address uses HTTP. HTTPS is recommended to protect data in transit; confirm the site's intended configuration.");
+ if(url.username||url.password)addUrlFinding(list,"Review","Credentials embedded in URL","The address contains user-info before the hostname. Avoid sharing URLs containing usernames or passwords.");
+ else addUrlFinding(list,"Positive","No embedded URL credentials","No username or password was found in the URL string.");
+ if(url.hostname.startsWith("xn--")||url.hostname.split(".").some(part=>part.startsWith("xn--")))addUrlFinding(list,"Review","Punycode hostname detected","Internationalised domain encoding is present. Verify the domain spelling and intended destination carefully.");
+ else addUrlFinding(list,"Info","No Punycode label detected","No Punycode hostname label was found in the supplied URL.");
  const ipv4=/^(?:\d{1,3}\.){3}\d{1,3}$/.test(url.hostname);
  const ipv6=url.hostname.startsWith("[")&&url.hostname.endsWith("]");
- if(ipv4||ipv6)addUrlFinding(findings,"Review","IP-address hostname","The URL uses an IP address rather than a domain name. Confirm that this is expected for the site.");
- if(url.port)addUrlFinding(findings,"Info","Non-default port specified","The URL explicitly specifies port "+url.port+". Confirm that this is part of the intended service configuration.");
- if(url.href.length>180)addUrlFinding(findings,"Review","Long URL string","The supplied URL is unusually long. Review its query parameters and remove unnecessary tracking or sensitive values before sharing.");
- if(url.search.length>0)addUrlFinding(findings,"Info","Query parameters present","The URL contains query parameters. Check that they do not expose personal, session or secret values.");
- if(url.hash)addUrlFinding(findings,"Info","Fragment identifier present","The URL contains a fragment identifier. This is not, by itself, evidence of a vulnerability.");
- if(!findings.some(x=>x.level==="Review"))addUrlFinding(findings,"Info","No obvious URL-level warning found","This limited review found no flagged URL pattern. It does not mean the website is secure.");
- return {url,findings};
+ if(ipv4||ipv6)addUrlFinding(list,"Review","IP-address hostname","The URL uses an IP address rather than a domain name. Confirm that this is expected for the site.");
+ if(url.port)addUrlFinding(list,"Info","Non-default port specified","The URL explicitly specifies port "+url.port+". Confirm that this is part of the intended service configuration.");
+ if(url.href.length>180)addUrlFinding(list,"Review","Long URL string","The supplied URL is unusually long. Review its query parameters and remove unnecessary tracking or sensitive values before sharing.");
+ if(url.search.length>0)addUrlFinding(list,"Info","Query parameters present","The URL contains query parameters. Check that they do not expose personal, session or secret values.");
+ if(url.hash)addUrlFinding(list,"Info","Fragment identifier present","The URL contains a fragment identifier. This is not, by itself, evidence of a vulnerability.");
+ if(!list.some(x=>x.level==="Review"))addUrlFinding(list,"Info","No obvious URL-level warning found","This limited review found no flagged URL pattern. It does not mean the website is secure.");
+ return {url,findings:list};
 }
-let lastWebsiteScan = null;
-function renderWebsiteScan(result){
- const panel=document.getElementById("websiteResults");
- const reviewCount=result.findings.filter(x=>x.level==="Review").length;
- const positiveCount=result.findings.filter(x=>x.level==="Positive").length;
- const infoCount=result.findings.filter(x=>x.level==="Info").length;
- const tone=reviewCount?"Review indicators found":"No obvious URL-level warnings";
- panel.innerHTML=`<div class="eyebrow">Passive scan complete</div><h2 style="font-size:17px;margin:7px 0">${escapeHTML(tone)}</h2><p class="subtitle" style="overflow-wrap:anywhere">${escapeHTML(result.url.href)}</p><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0"><div class="card"><div class="stat-head">Review indicators</div><div class="stat-number">${reviewCount}</div></div><div class="card"><div class="stat-head">Positive observations</div><div class="stat-number">${positiveCount}</div></div></div>${result.findings.map(item=>`<div class="website-result"><span class="result-tag">${escapeHTML(item.level)}</span><div class="result-title">${escapeHTML(item.title)}</div><div class="result-detail">${escapeHTML(item.detail)}</div></div>`).join("")}<div class="actions no-print" style="margin-top:14px"><button type="button" class="btn primary" id="downloadScanPdf">Download PDF Report</button></div><p class="small-note"><strong>Assessment scope:</strong> URL-text inspection only. SecureTrack did not contact the website, inspect its server or verify any security control. These are indicators, not confirmed website vulnerabilities.</p>`;
- document.getElementById("downloadScanPdf").addEventListener("click",downloadWebsiteReport);
+
+function renderStages(activeIndex, doneUpTo){
+ document.getElementById("stageList").innerHTML=STAGES.map((label,i)=>{
+  const cls=i<doneUpTo?"done":(i===activeIndex?"active":"");
+  const icon=i<doneUpTo?"✓":(i===activeIndex?"◎":i+1);
+  return `<div class="stage ${cls}"><div class="dot">${icon}</div><div class="label">${escapeHTML(label)}</div></div>`;
+ }).join("");
+ document.getElementById("scanProgressFill").style.width=(doneUpTo/STAGES.length*100)+"%";
 }
-function downloadWebsiteReport(){
- if(!lastWebsiteScan){showToast("Run a website scan before creating a report.");return;}
- const r=lastWebsiteScan;
- const reviews=r.findings.filter(x=>x.level==="Review").length;
- const positives=r.findings.filter(x=>x.level==="Positive").length;
- const generated=new Date().toLocaleString();
- const report=document.getElementById("scanPrintReport");
- report.innerHTML=`<div class="scan-report-head"><div style="font-size:11px;letter-spacing:2px;color:#2878df;font-weight:bold">SECURETRACK · SECURITY MANAGEMENT</div><h1>Passive Website Assessment Report</h1><div style="font-size:12px;color:#53647a">Prepared by SecureTrack · Created by @nyx_fahim</div></div><div class="scan-report-meta"><div><b>Target URL</b><br>${escapeHTML(r.url.href)}</div><div><b>Generated</b><br>${escapeHTML(generated)}</div><div><b>Review indicators</b><br>${reviews}</div><div><b>Positive observations</b><br>${positives}</div></div><h2 style="font-size:17px">Assessment observations</h2>${r.findings.map((item,i)=>`<div class="scan-report-item"><span style="font-size:9px;font-weight:bold;text-transform:uppercase;color:#53647a">${escapeHTML(item.level)} · Observation ${i+1}</span><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML(item.detail)}</p></div>`).join("")}<h2 style="font-size:17px;margin-top:20px">Scope and limitations</h2><p style="font-size:11px;line-height:1.6;color:#40516a">This report was generated from the URL string supplied by the user. The application did not send network requests, crawl pages, inspect HTTP response headers, validate TLS certificates, enumerate files, identify software versions or test application behaviour. Therefore, this report is not a full vulnerability scan and cannot confirm that the target website is secure or vulnerable. Review indicators require manual verification by an authorised assessor.</p><p style="font-size:10px;color:#718096;border-top:1px solid #d8e0ea;padding-top:12px;margin-top:24px">SecureTrack v1.4 · Educational internship project · Created by @nyx_fahim</p>`;
- document.body.classList.add("printing-scan");
- window.print();
-}
-window.addEventListener("afterprint",()=>document.body.classList.remove("printing-scan"));
-document.getElementById("websiteForm").addEventListener("submit",event=>{
+
+function delay(ms){return new Promise(res=>setTimeout(res,ms));}
+
+document.getElementById("scanForm").addEventListener("submit", async event=>{
  event.preventDefault();
- const raw=document.getElementById("websiteUrl").value;
- const panel=document.getElementById("websiteResults");
- panel.innerHTML='<h2 style="font-size:14px">Reviewing URL…</h2><p class="subtitle">Checking the supplied address locally.</p>';
+ const raw=document.getElementById("scanUrl").value;
+ if(!document.getElementById("authCheck").checked){showToast("Please confirm authorisation before starting an assessment.");return;}
+
+ const btn=document.getElementById("startScanBtn");
+ const stageCard=document.getElementById("stageCard");
+ const targetCard=document.getElementById("targetCard");
+ const resultsPanel=document.getElementById("scanResults");
+ stageCard.style.display="block";
+ targetCard.style.display="none";
+ resultsPanel.innerHTML='<h2 style="font-size:14px;margin-top:0">Scan results</h2><p class="subtitle">Assessment in progress — see stages above.</p>';
+ btn.classList.add("loading");btn.disabled=true;
+
  try{
+  // Stage 1: URL validation
+  renderStages(0,0); await delay(350);
+  let url;
+  try{url=new URL(raw.trim());}catch(e){throw new Error("Enter a valid complete URL, for example https://example.com");}
+  if(!["http:","https:"].includes(url.protocol))throw new Error("Only HTTP and HTTPS website URLs are accepted.");
+  renderStages(1,1); await delay(300);
+
+  // Stage 2: Target information
+  document.getElementById("targetGrid").innerHTML=`
+   <div class="target-item"><span>Hostname</span><strong>${escapeHTML(url.hostname)}</strong></div>
+   <div class="target-item"><span>Scheme</span><strong>${escapeHTML(url.protocol.replace(":",""))}</strong></div>
+   <div class="target-item"><span>Port</span><strong>${escapeHTML(url.port||"default")}</strong></div>
+   <div class="target-item"><span>Path length</span><strong>${url.pathname.length} characters</strong></div>`;
+  targetCard.style.display="block";
+  renderStages(2,2); await delay(350);
+
+  // Stage 3: Passive URL inspection
   const result=inspectWebsiteUrl(raw);
+  renderStages(3,3); await delay(300);
+
+  // Stage 4: Security observation analysis (already computed, pacing only)
+  renderStages(4,4); await delay(300);
+
+  // Stage 5: Findings classification
+  renderStages(5,5); await delay(300);
+
   lastWebsiteScan=result;
   renderWebsiteScan(result);
-  showToast("Passive scan completed. Your PDF report is ready.");
- }catch(error){lastWebsiteScan=null;panel.innerHTML=`<h2 style="font-size:14px">Unable to scan URL</h2><p class="subtitle">${escapeHTML(error.message)}</p>`;}
+
+  const reviewCount=result.findings.filter(x=>x.level==="Review").length;
+  const positiveCount=result.findings.filter(x=>x.level==="Positive").length;
+  const historyEntry={id:"SC-"+Date.now().toString().slice(-9),url:url.href,date:new Date().toISOString(),findingsCount:result.findings.length,reviewCount,positiveCount,status:"Completed",findings:result.findings};
+  scanHistory.push(historyEntry);saveHistory();
+
+  renderStages(5,6);
+  showToast("Assessment completed and saved to history.");
+  render();
+ }catch(error){
+  lastWebsiteScan=null;
+  resultsPanel.innerHTML=`<h2 style="font-size:14px">Unable to complete assessment</h2><p class="subtitle">${escapeHTML(error.message)}</p>`;
+  stageCard.style.display="none";
+ }finally{
+  btn.classList.remove("loading");btn.disabled=!document.getElementById("authCheck").checked;
+ }
 });
 
+function renderWebsiteScan(result){
+ const panel=document.getElementById("scanResults");
+ const reviewCount=result.findings.filter(x=>x.level==="Review").length;
+ const positiveCount=result.findings.filter(x=>x.level==="Positive").length;
+ const tone=reviewCount?"Review indicators found":"No obvious URL-level warnings";
+ panel.innerHTML=`<div class="eyebrow">Passive scan complete</div><h2 style="font-size:17px;margin:7px 0">${escapeHTML(tone)}</h2><p class="subtitle" style="overflow-wrap:anywhere">${escapeHTML(result.url.href)}</p><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0"><div class="card"><div class="stat-head">Review indicators</div><div class="stat-number">${reviewCount}</div></div><div class="card"><div class="stat-head">Positive observations</div><div class="stat-number">${positiveCount}</div></div></div>${result.findings.map((item,i)=>`<div class="website-result" style="animation-delay:${i*60}ms"><span class="result-tag ${escapeHTML(item.level)}">${escapeHTML(item.level)}</span><div class="result-title">${escapeHTML(item.title)}</div><div class="result-detail">${escapeHTML(item.detail)}</div></div>`).join("")}<div class="actions no-print" style="margin-top:14px"><button type="button" class="btn primary" id="downloadScanPdf">Download PDF Report</button></div><p class="small-note"><strong>Assessment scope:</strong> URL-text inspection only. SecureTrack did not contact the website, inspect its server or verify any security control. These are indicators, not confirmed website vulnerabilities.</p>`;
+ document.getElementById("downloadScanPdf").addEventListener("click",()=>{
+  if(!lastWebsiteScan){showToast("Run a scan before creating a report.");return;}
+  const entry=scanHistory[scanHistory.length-1];
+  if(entry) printHistoryReport(entry);
+ });
+}
+
 render();
-switchPage("website");
+switchPage("scan");
 </script>
 </body>
 </html>
